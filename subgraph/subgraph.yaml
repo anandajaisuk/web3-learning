@@ -1,0 +1,26 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: MemeNFT
+    network: sepolia
+    source:
+      address: "0x82b4e939796e8f0075e1fbf546a7128b75ae07ab"
+      abi: MemeNFT
+      startBlock: 0  # Start from block 0, or update to deployment block if known
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - MemeMinted
+        - NFT
+      abis:
+        - name: MemeNFT
+          file: ./abis/MemeNFT.json
+      eventHandlers:
+        - event: MemeMinted(indexed uint256,indexed address,string,string)
+          handler: handleMemeMinted
+      file: ./src/meme-nft.ts
+

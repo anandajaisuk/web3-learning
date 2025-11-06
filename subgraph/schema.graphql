@@ -1,0 +1,23 @@
+type MemeMinted @entity(immutable: true) {
+  id: ID!
+  tokenId: BigInt!
+  creator: Bytes!
+  name: String!
+  imageUri: String!
+  transactionHash: Bytes!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+}
+
+type NFT @entity {
+  id: ID!
+  tokenId: BigInt!
+  name: String!
+  description: String!
+  imageUri: String!
+  creator: Bytes!
+  timestamp: BigInt!
+  transactionHash: Bytes!
+  mintedAt: BigInt!
+}
+
